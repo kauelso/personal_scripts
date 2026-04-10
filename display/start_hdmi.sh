@@ -7,7 +7,7 @@ HDMI_OUTPUTS=$(get_hdmi_inputs)
 
 # 2. Add HDMI devices to the 'Disable' list
 if [ -n "$HDMI_OUTPUTS" ]; then
-    for hdmi in $HDMI_OUTPUTS; do
+    for hdmi in $(echo "$HDMI_OUTPUTS" | jq -r '.[] | select(.enabled == false) | .name'); do
         echo "Executing: kscreen-doctor output.$hdmi.enable"
         kscreen-doctor output.$hdmi.enable
     done
@@ -17,7 +17,7 @@ fi
 
 # 3. Add DisplayPort monitors to the 'Enable' list
 if [ -n "$DP_OUTPUTS" ]; then
-    for dp in $DP_OUTPUTS; do
+    for dp in $(echo "$DP_OUTPUTS" | jq -r '.[] | select(.enabled == true) | .name'); do
         echo "Executing: kscreen-doctor output.$dp.disable"
         kscreen-doctor output.$dp.disable
     done

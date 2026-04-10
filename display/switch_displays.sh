@@ -1,6 +1,6 @@
 #!/bin/bash
 
-. . "$HOME/scripts/display/functions.sh"
+. "$HOME/scripts/display/functions.sh"
 
 HDMI_SCRIPT="$HOME/scripts/display/start_hdmi.sh"
 DP_SCRIPT="$HOME/scripts/display/start_displayport.sh"
@@ -9,7 +9,7 @@ DP_SCRIPT="$HOME/scripts/display/start_displayport.sh"
 # We look for an HDMI output that reports "enabled: true"
 HDMI_ACTIVE=$(is_hdmi_enabled)
 
-if [ -n "$HDMI_ACTIVE" ]; then
+if [ "$HDMI_ACTIVE" == "true" ]; then
     echo "HDMI is currently ON. Running DisplayPort script..."
     bash "$DP_SCRIPT"
 else

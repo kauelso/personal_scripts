@@ -33,5 +33,3 @@ is_dp_enabled (){
 
     echo "$is_enabled"
 }
-
-get_dp_inputs
