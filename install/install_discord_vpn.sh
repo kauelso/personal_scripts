@@ -95,14 +95,14 @@ else
 fi
 
 
-distrobox enter discord-vpn -- sudo dnf update -y
+distrobox enter discord-vpn -- sudo dnf update -y -q
 if [ ! -f discord.rpm ]; then
     distrobox enter discord-vpn -- wget -O discord.rpm "https://discord.com/api/download?platform=linux&format=rpm"
 else
     echo "discord.rpm already downloaded, skipping."
 fi
 if ! distrobox enter discord-vpn -- rpm -q discord &>/dev/null; then
-    distrobox enter discord-vpn -- sudo dnf install discord.rpm -y
+    distrobox enter discord-vpn -- sudo dnf install discord.rpm -y -q
 else
     echo "Discord already installed, skipping."
 fi
