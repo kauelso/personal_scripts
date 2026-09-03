@@ -1,6 +1,9 @@
 #!/bin/bash
 
-. "$HOME/scripts/display/functions.sh"
+# Get the absolute path of the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+. "$SCRIPT_DIR/functions.sh"
 
 DP_OUTPUTS=$(get_dp_inputs)
 HDMI_OUTPUTS=$(get_hdmi_inputs)

@@ -1,9 +1,12 @@
 #!/bin/bash
 
-. "$HOME/scripts/display/functions.sh"
+# Get the absolute path of the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-HDMI_SCRIPT="$HOME/scripts/display/start_hdmi.sh"
-DP_SCRIPT="$HOME/scripts/display/start_displayport.sh"
+. "$SCRIPT_DIR/functions.sh"
+
+HDMI_SCRIPT="$SCRIPT_DIR/start_hdmi.sh"
+DP_SCRIPT="$SCRIPT_DIR/start_displayport.sh"
 
 # 2. Check if HDMI is currently enabled
 # We look for an HDMI output that reports "enabled: true"
